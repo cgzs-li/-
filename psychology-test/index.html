@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14223b">
+  <meta name="description" content="心象放映室：用15道题探索你此刻的心理倾向。">
+  <title>心象放映室 · 15题心理探索</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="回到心象放映室首页">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>心象放映室</span>
+      </a>
+      <button class="text-button" id="introButton" type="button">测试说明</button>
+    </header>
+
+    <main>
+      <section class="view landing-view is-active" id="home" aria-labelledby="homeTitle">
+        <div class="landing-copy">
+          <p class="eyebrow">INNER CINEMA / 15 QUESTIONS</p>
+          <h1 id="homeTitle">给此刻的自己<br><em>留一盏灯。</em></h1>
+          <p class="lead">从 100 道心理倾向题中抽取 15 道，看看你正在成为哪一种心象角色。</p>
+          <div class="landing-actions">
+            <button class="primary-button" id="startButton" type="button">开始 15 题探索 <span aria-hidden="true">→</span></button>
+            <button class="secondary-button" id="galleryButton" type="button">浏览 12 种心象</button>
+          </div>
+          <div class="micro-notes" aria-label="测试信息">
+            <span><b>15</b> 道精选题</span>
+            <span><b>12</b> 种心象结果</span>
+            <span>约 <b>3</b> 分钟</span>
+          </div>
+        </div>
+        <div class="landing-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="art-note note-top">今天的答案<br>不必像昨天。</div>
+          <div class="art-note note-bottom">your inner<br>cinema</div>
+          <div class="hero-portrait">
+            <div class="portrait-halo"></div>
+            <div class="portrait-hair"></div>
+            <div class="portrait-face"><span class="eye eye-left"></span><span class="eye eye-right"></span><span class="mouth"></span></div>
+            <div class="portrait-neck"></div>
+            <div class="portrait-shirt"></div>
+            <span class="portrait-star">✦</span>
+          </div>
+          <div class="art-caption"><span>SCENE 01</span><strong>现在的你</strong></div>
+        </div>
+      </section>
+
+      <section class="view test-view" id="test" aria-labelledby="questionText" hidden>
+        <div class="test-head">
+          <div>
+            <p class="eyebrow" id="questionDimension">INNER CINEMA</p>
+            <p class="question-count" id="questionCount">01 / 15</p>
+          </div>
+          <button class="icon-button" id="quitButton" type="button" aria-label="退出测试" title="退出测试">×</button>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="question-stage">
+          <p class="question-index" id="questionIndex">Q01</p>
+          <h2 id="questionText">正在准备你的第一道题……</h2>
+          <p class="question-hint">请选择最接近你最近状态的一项</p>
+          <div class="answer-list" id="answerList" role="radiogroup" aria-label="答案选项"></div>
+        </div>
+        <div class="test-foot">
+          <button class="text-button" id="backButton" type="button" disabled><span aria-hidden="true">←</span> 上一题</button>
+          <span class="keyboard-note">每道题只有一个答案</span>
+        </div>
+      </section>
+
+      <section class="view result-view" id="result" aria-labelledby="resultName" hidden>
+        <div class="result-intro">
+          <p class="eyebrow">YOUR INNER CINEMA / FINAL SCENE</p>
+          <p class="result-kicker">本次心象结果</p>
+          <h2 id="resultName">月光灯塔型</h2>
+          <p class="result-summary" id="resultSummary"></p>
+          <div class="result-actions">
+            <button class="primary-button" id="shareButton" type="button">分享我的结果 <span aria-hidden="true">↗</span></button>
+            <button class="secondary-button" id="retryButton" type="button">再测一次</button>
+          </div>
+          <p class="share-status" id="shareStatus" role="status"></p>
+        </div>
+        <div class="result-portrait-wrap">
+          <div class="result-tape">SCENE <span id="resultScene">01</span></div>
+          <img id="resultPortrait" class="result-portrait" src="assets/moon-lighthouse.svg" alt="心象结果人物">
+          <div class="portrait-stamp">心象<br>档案</div>
+        </div>
+        <div class="result-details">
+          <section class="detail-band">
+            <div class="band-heading"><span>01</span><h3>你身上的三束光</h3></div>
+            <div class="tag-row" id="resultTags"></div>
+          </section>
+          <section class="detail-band two-column">
+            <div>
+              <div class="band-heading"><span>02</span><h3>你的优势</h3></div>
+              <p id="resultStrength"></p>
+            </div>
+            <div>
+              <div class="band-heading"><span>03</span><h3>容易卡住的地方</h3></div>
+              <p id="resultEdge"></p>
+            </div>
+          </section>
+          <section class="detail-band two-column insight-band">
+            <div>
+              <div class="band-heading"><span>04</span><h3>你是怎么运转的</h3></div>
+              <p id="resultPattern"></p>
+            </div>
+            <div>
+              <div class="band-heading"><span>05</span><h3>关系里的你</h3></div>
+              <p id="resultRelationship"></p>
+            </div>
+          </section>
+          <section class="detail-band">
+            <div class="band-heading"><span>06</span><h3>你的心理天气</h3></div>
+            <div class="score-list" id="scoreList"></div>
+          </section>
+          <section class="detail-band two-column insight-band">
+            <div>
+              <div class="band-heading"><span>07</span><h3>适合你的场域</h3></div>
+              <p id="resultSceneText"></p>
+            </div>
+            <div>
+              <div class="band-heading"><span>08</span><h3>今天可以做的小事</h3></div>
+              <p id="resultAction"></p>
+            </div>
+          </section>
+          <section class="quote-band">
+            <span class="quote-mark">“</span>
+            <p id="resultQuote"></p>
+          </section>
+          <p class="disclaimer">本测试用于自我探索与娱乐，不构成医学诊断、心理诊断或专业建议。</p>
+        </div>
+      </section>
+
+      <section class="view gallery-view" id="gallery" aria-labelledby="galleryTitle" hidden>
+        <div class="gallery-head">
+          <p class="eyebrow">THE CHARACTER INDEX</p>
+          <h2 id="galleryTitle">12 种心象，<br><em>没有哪一种更好。</em></h2>
+          <button class="text-button" id="galleryBackButton" type="button"><span aria-hidden="true">←</span> 回到首页</button>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="info-dialog" id="infoDialog">
+    <button class="dialog-close icon-button" id="dialogClose" type="button" aria-label="关闭说明">×</button>
+    <p class="eyebrow">BEFORE THE FIRST SCENE</p>
+    <h2>先知道这三件事</h2>
+    <ol>
+      <li>每次从 100 道题里抽取 15 道，答案没有对错。</li>
+      <li>请按最近一个月的真实状态作答，不必猜“理想中的自己”。</li>
+      <li>结果是自我观察的一个切面，不代替专业心理评估。</li>
+    </ol>
+    <button class="primary-button dialog-action" id="dialogStartButton" type="button">我知道了，开始测试</button>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
