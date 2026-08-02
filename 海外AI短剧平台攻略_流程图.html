@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海外AI短剧平台全景攻略 · 流程图</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #1a1d27;
+    --panel2: #222634;
+    --border: #2e3345;
+    --text: #e8eaf0;
+    --muted: #9aa0b0;
+    --blue: #4da3ff;
+    --green: #2ecc71;
+    --orange: #ffa940;
+    --red: #ff5c5c;
+    --purple: #b47cff;
+    --pink: #ff7ad9;
+    --yellow: #ffd93d;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    padding: 32px 24px 80px;
+    line-height: 1.6;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 30px; text-align: center; margin-bottom: 8px; letter-spacing: 1px; }
+  .subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; font-size: 14px; }
+  h2 {
+    font-size: 20px; margin: 44px 0 20px; padding-left: 12px;
+    border-left: 4px solid var(--blue); display: flex; align-items: center; gap: 10px;
+  }
+  h2 .tag { font-size: 12px; padding: 2px 10px; border-radius: 20px; background: rgba(77,163,255,.15); color: var(--blue); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px; transition: transform .15s, border-color .15s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--blue); }
+  .card .platform { font-size: 17px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .card .type { font-size: 11px; padding: 2px 8px; border-radius: 20px; }
+  .type.big { background: rgba(77,163,255,.15); color: var(--blue); }
+  .type.vert { background: rgba(180,124,255,.15); color: var(--purple); }
+  .type.ai { background: rgba(46,204,113,.15); color: var(--green); }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 400; }
+  .badge.yes { background: rgba(46,204,113,.15); color: var(--green); }
+  .badge.cond { background: rgba(255,169,64,.15); color: var(--orange); }
+  .badge.no { background: rgba(255,92,92,.15); color: var(--red); }
+  .card .row { margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .card .row b { color: var(--text); font-weight: 600; }
+  .card .row .val { color: var(--text); }
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+  /* 流程图 */
+  .flow { display: flex; flex-direction: column; gap: 0; align-items: center; }
+  .flow-node {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 20px; width: 100%; max-width: 720px; text-align: center; font-size: 14px;
+  }
+  .flow-node.hl { border-color: var(--blue); background: rgba(77,163,255,.08); }
+  .flow-node.hl2 { border-color: var(--green); background: rgba(46,204,113,.08); }
+  .flow-node .t { font-weight: 700; font-size: 15px; }
+  .flow-node .d { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  .flow-arrow { color: var(--muted); font-size: 20px; padding: 6px 0; }
+  .branch { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; max-width: 760px; margin-top: 4px; }
+  .branch-col { display: flex; flex-direction: column; gap: 0; align-items: center; }
+  .branch-col .flow-node { max-width: 100%; }
+  .branch-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+  .legend { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 20px 0 8px; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 48px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+  th, td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+  th { background: var(--panel2); color: var(--text); font-weight: 600; }
+  td { color: var(--muted); }
+  td b { color: var(--text); }
+  .rec { border: 1px solid var(--green); border-radius: 12px; padding: 18px; background: rgba(46,204,113,.06); }
+  .rec h3 { color: var(--green); font-size: 16px; margin-bottom: 10px; }
+  .rec ol { padding-left: 20px; }
+  .rec li { margin: 6px 0; font-size: 13.5px; color: var(--muted); }
+  .rec li b { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>🌍 海外AI短剧平台全景攻略</h1>
+<div class="subtitle">合作模式 · 分账模式 · 引流方式 · 推荐打法 &nbsp;|&nbsp; 2026年8月 · AI漫剧情报系统出品</div>
+
+<!-- ============ 图例 ============ -->
+<div class="legend">
+  <span><span class="dot" style="background:var(--green)"></span> 个人可自助入驻</span>
+  <span><span class="dot" style="background:var(--orange)"></span> 有条件入驻</span>
+  <span><span class="dot" style="background:var(--red)"></span> 需机构/版权方</span>
+  <span><span class="dot" style="background:var(--blue)"></span> 大平台</span>
+  <span><span class="dot" style="background:var(--purple)"></span> 短剧垂类</span>
+  <span><span class="dot" style="background:var(--green)"></span> AI专项</span>
+</div>
+
+<!-- ============ 一、平台总览 ============ -->
+<h2>一、平台总览 <span class="tag">14个平台</span></h2>
+<div class="grid">
+
+  <div class="card">
+    <div class="platform">📱 TikTok <span class="type big">大平台</span> <span class="badge yes">个人可入</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">创作者奖励计划 + 短剧分账（创作平台入驻）</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">Creator Rewards按有效观看RPM分成；短剧按充值/广告分账</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">算法推荐为主，短剧切片+评论区互动+直播打赏</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">允许，须4级AI标签，虚假AI内容移除</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">1000粉 + 30天1万播放</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">▶️ YouTube Shorts <span class="type big">大平台</span> <span class="badge yes">个人可入</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">YPP（YouTube合作伙伴计划）广告分成</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">Shorts广告分成约45%，长视频55%</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">搜索+推荐双通道，SEO标题/封面/系列化连载</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">须披露标签；严禁批量模板化（AI垃圾取消收益）</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">1000订阅+4000小时 或 1000万Shorts播放</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">📸 Instagram Reels <span class="type big">大平台</span> <span class="badge yes">个人可入</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">Reels Play Bonus（邀请制）+ 品牌合作</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">Play Bonus按播放量；品牌合作自谈</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">Reels+Stories+主页联动，视觉内容种草</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">允许，须AI Info标签</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">专业账户，Play Bonus邀请制</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🍅 Fizzo <span class="type vert">短剧垂类</span> <span class="badge yes">个人最友好</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">签约作家（独家/非独家）+ AI短剧激励</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">版税+奖金；激励TOP15最高5万美元；全版权系数5倍</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">平台站内推荐+连载追更机制</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">✅ 鼓励（AI激励活动进行中8/1-9/30）</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">身份证即可，合同审核10个工作日</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🎭 DramaBox <span class="type vert">短剧垂类</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">四线邮箱：发行/剧本/制作/IP授权</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">发行分成/剧本买断/制作采购（分别洽谈）</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">App内推荐+海外买量投放（素材10万条级）</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">未明确，仍以真人剧为主</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">剧本/翻译个人可投；发行需版权</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🌟 ReelShort <span class="type vert">短剧垂类</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">母公司表单提交故事/商务合作</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">充值分账（订阅+单集解锁），北美为主</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">TikTok/Facebook买量+App Store冲榜</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">未明确，AI为母公司下一重点</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">故事创意可投，正式合作需版权/制作资质</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">⚡ NetShort/MoboReels <span class="type vert">AI漫剧</span> <span class="badge yes">个人可分账</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">短剧创作平台开放入驻（含译制/二创）</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">充值分成（可达60%）</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">畅读矩阵导流+二次分发至TikTok/YouTube</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">✅ 拥抱AI，2026Q1漫剧增长700%</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">注册创作平台+内容过审</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🏙️ ShortMax <span class="type vert">短剧垂类</span> <span class="badge no">无自助</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">商务邮箱合作（无公开入驻）</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">版权采购+分账（充值+广告双模式）</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">九州文化买量矩阵（AI剧带动多款App爆量）</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">实际大量使用AIGC（最激进出海头部）</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">需版权/制作方资质</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">📚 GoodShort <span class="type vert">短剧垂类</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">版权方/制作方合作为主</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">版权采购/分账；免费+广告变现</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">自有网文IP导流（GoodNovel生态）</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">未明确</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">版权方/制作团队</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🎬 FlexTV <span class="type vert">短剧垂类</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">采购+AIGC模式（已解散自制团队）</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">版权采购+充值分账</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">中文在线系多平台分发</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">✅ 实质倾斜AI（AI供应商优先）</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">内容供应商资质</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🇯🇵 TopShort <span class="type vert">短剧垂类</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">版权方/译制团队合作</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">充值分账（日本/欧美）</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">日本市场本土化运营</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">未明确</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">版权方或译制团队</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🧊 Melolo/PikoShow <span class="type vert">字节出海</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">字节版权采购渠道</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">订阅+单集解锁（东南亚/日本）</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">TikTok生态导流</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">未明确</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">版权方合作</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">💎 StoReel <span class="type ai">AI专项</span> <span class="badge cond">有条件</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">AI剧集内容供应</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">出海分账；融资3400万美元</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">订阅+广告双轨</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">✅ AI原生平台（全AI内容）</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">AI剧集/漫剧供应</span></div>
+  </div>
+
+  <div class="card">
+    <div class="platform">🌊 DramaWave/SnackShort <span class="type vert">长尾平台</span> <span class="badge yes">个人可入</span></div>
+    <div class="divider"></div>
+    <div class="row"><b>合作模式：</b> <span class="val">统一创作平台提交，多平台分发</span></div>
+    <div class="row"><b>分账模式：</b> <span class="val">充值分成最高60%</span></div>
+    <div class="row"><b>引流方式：</b> <span class="val">平台矩阵分发（一稿多渠道）</span></div>
+    <div class="row"><b>AI政策：</b> <span class="val">普遍接受AI短剧</span></div>
+    <div class="row"><b>门槛：</b> <span class="val">注册+内容过审</span></div>
+  </div>
+
+</div>
+
+<!-- ============ 二、分账模式对比 ============ -->
+<h2>二、分账模式对比 <span class="tag">核心收益</span></h2>
+<table>
+  <tr><th>平台</th><th>分账模式</th><th>收益量级</th><th>结算货币</th></tr>
+  <tr><td><b>YouTube Shorts</b></td><td>广告分成</td><td>约45%分成</td><td>USD</td></tr>
+  <tr><td><b>TikTok</b></td><td>RPM分成 + 短剧分账</td><td>按有效观看，波动大</td><td>USD</td></tr>
+  <tr><td><b>Fizzo</b></td><td>版税+奖金</td><td>TOP15最高5万美元/月</td><td>USD</td></tr>
+  <tr><td><b>NetShort/MoboReels</b></td><td>充值分成</td><td>最高60%</td><td>USD</td></tr>
+  <tr><td><b>DramaWave等长尾</b></td><td>充值分成</td><td>最高60%</td><td>USD</td></tr>
+  <tr><td><b>DramaBox</b></td><td>发行分成/剧本买断</td><td>分别洽谈</td><td>USD</td></tr>
+  <tr><td><b>ReelShort</b></td><td>充值分账</td><td>订阅+单集解锁</td><td>USD</td></tr>
+  <tr><td><b>Instagram Reels</b></td><td>Play Bonus/品牌合作</td><td>邀请制，已收缩</td><td>USD</td></tr>
+</table>
+
+<!-- ============ 三、推荐打法流程图 ============ -->
+<h2>三、个人创作者推荐打法 <span class="tag">组合策略</span></h2>
+
+<div class="flow">
+  <div class="flow-node hl2"><div class="t">🎯 第一步：选定切入平台（个人可自助）</div><div class="d">Fizzo（激励期）+ NetShort/DramaWave（分账高）+ YouTube Shorts（分成稳）</div></div>
+  <div class="flow-arrow">▼</div>
+  <div class="flow-node hl"><div class="t">🎬 第二步：AI短剧制作流水线</div><div class="d">AI剧本（ChatGPT/Claude）→ AI分镜生图（Midjourney/SD）→ 动态化（可灵/Vidu/Runway）→ 剪映配音剪辑</div></div>
+  <div class="flow-arrow">▼</div>
+  <div class="branch">
+    <div class="branch-col">
+      <div class="branch-label">📤 内容分发（三轨并行）</div>
+      <div class="flow-node"><div class="t">平台A：Fizzo</div><div class="d">冲AI激励TOP15，最高5万美元</div></div>
+      <div class="flow-arrow" style="font-size:14px">▼</div>
+      <div class="flow-node"><div class="t">平台B：NetShort等分账平台</div><div class="d">充值分成60%，铺量</div></div>
+      <div class="flow-arrow" style="font-size:14px">▼</div>
+      <div class="flow-node"><div class="t">平台C：YouTube Shorts/TikTok</div><div class="d">广告分成45%，吃长尾流量</div></div>
+    </div>
+    <div class="branch-col">
+      <div class="branch-label">🔁 引流循环</div>
+      <div class="flow-node"><div class="t">短视频平台发切片</div><div class="d">AI短剧高能片段引流</div></div>
+      <div class="flow-arrow" style="font-size:14px">▼</div>
+      <div class="flow-node"><div class="t">引导到垂类平台看全集</div><div class="d">评论区置顶+主页挂载</div></div>
+      <div class="flow-arrow" style="font-size:14px">▼</div>
+      <div class="flow-node"><div class="t">垂类平台分账变现</div><div class="d">充值→分成→再投流量</div></div>
+    </div>
+  </div>
+  <div class="flow-arrow">▲</div>
+  <div class="flow-node hl2"><div class="t">💰 收益回流 → 数据复盘 → 优化题材（正向循环）</div><div class="d">北美变现效率是国内5-10倍，优先测北美市场</div></div>
+</div>
+
+<!-- ============ 四、引流方式汇总 ============ -->
+<h2>四、引流方式汇总 <span class="tag">怎么获得流量</span></h2>
+<div class="grid">
+  <div class="card">
+    <div class="platform">📱 短视频平台引流</div>
+    <div class="divider"></div>
+    <div class="row"><b>方式：</b> <span class="val">AI短剧高能片段剪辑成15-60秒切片，发TikTok/YouTube Shorts/Reels</span></div>
+    <div class="row"><b>技巧：</b> <span class="val">前3秒钩子（冲突/悬念/反转）+ 结尾引导"完整版在XXX"</span></div>
+    <div class="row"><b>注意：</b> <span class="val">TikTok AI剧有"播放高收益低"问题，引流比直接变现更重要</span></div>
+  </div>
+  <div class="card">
+    <div class="platform">🔗 跨平台导流</div>
+    <div class="divider"></div>
+    <div class="row"><b>方式：</b> <span class="val">切片视频 → 引导到垂类平台（Fizzo/DramaBox/NetShort）看全集</span></div>
+    <div class="row"><b>技巧：</b> <span class="val">主页挂链接 + 评论区置顶 + 简介写平台名</span></div>
+    <div class="row"><b>注意：</b> <span class="val">外链限制因平台而异（TikTok限流外链，YouTube可挂）</span></div>
+  </div>
+  <div class="card">
+    <div class="platform">🎯 题材选择引流</div>
+    <div class="divider"></div>
+    <div class="row"><b>热门题材：</b> <span class="val">狼人/霸总/复仇/穿越/系统（欧美）；赘婿/战神（东南亚）；甜宠/虐恋（日韩）</span></div>
+    <div class="row"><b>技巧：</b> <span class="val">参考垂类平台排行榜选题，AI批量生成测试</span></div>
+    <div class="row"><b>注意：</b> <span class="val">单部成本约2000元，可小批量试错</span></div>
+  </div>
+  <div class="card">
+    <div class="platform">📈 买量投放（进阶）</div>
+    <div class="divider"></div>
+    <div class="row"><b>方式：</b> <span class="val">TikTok Ads / Meta Ads 投放短剧素材</span></div>
+    <div class="row"><b>量级：</b> <span class="val">DramaBox等头部素材量10万条级（个人建议先小预算测）</span></div>
+    <div class="row"><b>注意：</b> <span class="val">海外获客成本高企，投产比要算清</span></div>
+  </div>
+</div>
+
+<!-- ============ 五、推荐平台组合 ============ -->
+<h2>五、推荐平台组合 <span class="tag">Brain建议</span></h2>
+<div class="rec">
+  <h3>💡 个人创作者最优组合</h3>
+  <ol>
+    <li><b>主力：Fizzo</b> — 身份证即可入驻，AI激励活动进行中（8/1-9/30，TOP15最高5万美元），现在入场正当时</li>
+    <li><b>铺量：NetShort/MoboReels + DramaWave类</b> — 充值分成最高60%，AI漫剧Q1增长700%，个人可分账</li>
+    <li><b>长尾：YouTube Shorts</b> — 广告分成45%稳定，AI内容须披露但合规路径清晰</li>
+    <li><b>引流：TikTok</b> — AI剧收益天花板低，但引流价值高，切片导流到垂类平台</li>
+    <li><b>暂缓：ReelShort/ShortMax/GoodShort</b> — 需要版权方/制作资质，等做出成绩后再谈合作</li>
+  </ol>
+</div>
+
+<div class="footer">
+  AI漫剧情报系统 · 三Agent产出（Scout采集 + Reviewer审核 + Brain分析）· 2026-08-02
+</div>
+
+</div>
+</body>
+</html>

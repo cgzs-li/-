@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>海外 AI 短剧平台合作流程图</title>
+  <style>
+    :root { color-scheme: light; --ink:#1f2937; --muted:#5b6472; --line:#d8dee8; --bg:#f5f7fb; --surface:#ffffff; --accent:#1d4ed8; --soft:#eaf1ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Microsoft YaHei", "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width:1440px; margin:0 auto; padding:32px 24px 64px; }
+    h1 { margin:0 0 8px; font-size:30px; letter-spacing:0; }
+    h2 { margin:36px 0 12px; font-size:23px; border-left:4px solid var(--accent); padding-left:12px; }
+    h3 { margin:0 0 8px; font-size:19px; }
+    p { margin:6px 0; }
+    .meta { color:var(--muted); margin-bottom:22px; }
+    .notice { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin:18px 0 24px; }
+    .legend { display:flex; gap:18px; flex-wrap:wrap; color:var(--muted); font-size:14px; margin:10px 0 20px; }
+    .legend span { display:inline-flex; align-items:center; gap:7px; }
+    .dot { width:11px; height:11px; border-radius:50%; display:inline-block; background:var(--accent); }
+    .dot.gray { background:#94a3b8; }
+    .flow { background:var(--surface); border:1px solid var(--line); border-radius:8px; padding:14px; margin:14px 0 30px; overflow:auto; }
+    .flow pre { min-width:980px; }
+    .details { background:var(--surface); border-top:1px solid var(--line); padding:14px 0 0; margin-top:14px; }
+    .details ul { margin:6px 0 0 20px; padding:0; }
+    .details li { margin:4px 0; }
+    a { color:var(--accent); }
+    code { background:#eef2f7; padding:1px 4px; border-radius:3px; }
+    @media (max-width:700px) { main { padding:24px 14px 48px; } h1 { font-size:25px; } .flow { margin-left:-4px; margin-right:-4px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>海外 AI 短剧平台合作流程图</h1>
+  <p class="meta">调研日期：2026-08-02｜实线为公开信息，虚线/待确认环节以“暂无公开入口”标记。</p>
+  <div class="notice">
+    <strong>先看结论：</strong>海外短剧 App 大多是版权采购、商务合作或制作合作，不是个人注册后直接上传。个人最适合先走 5W1H 分发、DramaBox/NetShort 商务联系，以及 YouTube/TikTok 自发布测试。
+  </div>
+  <div class="legend"><span><i class="dot"></i>公开可确认流程</span><span><i class="dot gray"></i>需要商务确认或平台未公开</span></div>
+
+  <h2>总览：从项目准备到上线</h2>
+  <div class="flow"><pre class="mermaid">flowchart LR
+    A["成片/样片 + 英文简介 + 海报/预告"] --> B["版权证明：原创/改编权/音乐/声音/肖像"]
+    B --> C{"选择合作路径"}
+    C --> D["分发商：5W1H"]
+    C --> E["平台商务：DramaBox / NetShort / GoodShort"]
+    C --> F["合作门户：ReelShort"]
+    C --> G["自发布：YouTube / TikTok"]
+    D --> H["平台评估"]
+    E --> H
+    F --> H
+    G --> I["自运营与数据测试"]
+    H --> J["合同：地区、期限、独家、分成、交付"]
+    J --> K["字幕/配音/素材交付"]
+    K --> L["上线连载、广告/付费、数据与结算"]
+    I --> M["用播放与完播数据反向谈版权合作"]</pre></div>
+
+  <h2>1. 5W1H Studios：国际分发/联合制作</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开国际分发页面"] --> B["填写项目表"]
+    B --> B1["剧名、类型、集数/时长、语言"]
+    B --> B2["简介、海报、预告、样片链接"]
+    B --> B3["版权、可授权地区、合作模式"]
+    B1 --> C{"提交主体"}
+    B2 --> C
+    B3 --> C
+    C -->|"个人版权方"| D["姓名 + 联系方式 + 权利证明"]
+    C -->|"机构/制作方"| E["公司信息 + 制作能力 + 权利证明"]
+    D --> F["项目评估"]
+    E --> F
+    F -->|"通过"| G{"合作模式"}
+    F -->|"补材料"| B
+    G --> H["独家分发"]
+    G --> I["非独家分发"]
+    G --> J["联合制作 + 分发"]
+    H --> K["签约：地区、期限、分成、结算"]
+    I --> K
+    J --> K
+    K --> L["本地化：字幕、配音、海报、预告"]
+    L --> M["分发至 ReelShort、DramaBox、ShortMax、GoodShort、NetShort 等"]
+    M --> N["数据运营 + 月/季结算"]</pre></div>
+  <div class="details"><h3>合作要点</h3><ul><li>官方页面明确接受 AI-Generated Content。</li><li>页面没有明确要求公司主体，个人版权方可先提交评估。</li><li>最重要的材料是版权、样片和可授权地区，而不是单纯的 AI 制作说明。</li></ul></div>
+
+  <h2>2. DramaBox：版权/制作/改编商务</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开 dramabox.com/business"] --> B{"合作目的"}
+    B -->|"短剧版权分发"| C["distribution@dramabox.com"]
+    B -->|"英语短剧制作"| D["production@dramabox.com"]
+    B -->|"剧本开发/改编/字幕"| E["adaptation@dramabox.com"]
+    B -->|"IP/平台/品牌合作"| F["partnerships@dramabox.com"]
+    C --> G["发送项目包"]
+    D --> G
+    E --> G
+    F --> G
+    G --> G1["成片/样片、简介、版权链、地区、语言、集数"]
+    G1 --> H{"平台评估"}
+    H -->|"版权清晰且匹配"| I["商务谈判：授权/制作/改编"]
+    H -->|"材料不足"| J["补授权、补样片或暂缓"]
+    I --> K["签约 + 交付英文版本/字幕/素材"]
+    K --> L["平台上线连载"]
+    L --> M["付费/广告/分账或制作合作收益"]</pre></div>
+  <div class="details"><h3>个人/机构分支</h3><ul><li>个人可作为版权方或独立制作人发邮件，但需要能证明自己拥有完整版权。</li><li>机构更适合承接英语短剧制作、批量交付和本地化合作。</li><li>未看到公开自助上传后台，核心是商务沟通和项目评估。</li></ul></div>
+
+  <h2>3. NetShort：原创剧本/小说改编/制作合作</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开 netshort.com/faq"] --> B{"项目来源"}
+    B -->|"原创剧本"| C["剧本、梗概、概念图/样片"]
+    B -->|"热门小说"| D["出版信息 + 影视改编授权"]
+    B -->|"制作方"| E["演员、制作、后期、交付资源说明"]
+    C --> F["business@netshort.com 或 App 内客服"]
+    D --> F
+    E --> F
+    F --> G["平台筛选：题材、版权、英语市场潜力、产能"]
+    G -->|"通过"| H["确定改编/制作/发行方案"]
+    G -->|"不匹配"| I["调整题材、权利或制作计划后重提"]
+    H --> J["合同 + 本地化 + 生产交付"]
+    J --> K["App 连载 + 付费/广告/合作收益"]</pre></div>
+  <div class="details"><h3>官方已确认的条件</h3><ul><li>接受原创剧本或已出版热门小说的改编项目。</li><li>愿意与有成熟资源的短剧制作方合作。</li><li>个人有原创剧本可以联系，但正式制作合作更看重稳定产能。</li></ul></div>
+
+  <h2>4. GoodShort：内容供应商/版权合作</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开 goodshort.com/business"] --> B["copyright@goodnovel.com"]
+    B --> C["以版权方、出版方、聚合方或内容供应商提交"]
+    C --> D["成片/样片、版权链、地区、语言、集数/时长"]
+    D --> E{"是否符合内容采购需求"}
+    E -->|"符合"| F["版权与商务谈判"]
+    E -->|"合作方向不明确"| G["contact@goodshort.com 询问"]
+    F --> H["签约 + 交付 + 多语言适配"]
+    H --> I["平台连载"]
+    I --> J["订阅/付费/广告/版权收益"]</pre></div>
+  <div class="details"><h3>个人/机构判断</h3><ul><li>官方页面主要面向 publisher、aggregator、content provider。</li><li>个人若拥有完整系列成片和可授权版权，可以邮件询问，但没有公开个人创作者后台。</li><li>机构或版权聚合方更符合平台的合作形态。</li></ul></div>
+
+  <h2>5. ReelShort：Creator Portal/成熟项目转介</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开 partner.reelshort.com"] --> B{"是否已有账号"}
+    B -->|"有"| C["登录后按合作方权限提交"]
+    B -->|"没有"| D["公开页面只有登录，没有注册/投稿标准"]
+    D --> E["通过 5W1H、制作方或商务转介"]
+    C --> F["平台评估：类型、英语本地化、产能、投放潜力"]
+    E --> F
+    F -->|"通过"| G["签约/采购/联合制作"]
+    F -->|"待确认"| H["补材料或等待商务回复"]
+    G --> I["交付母版、字幕、海报、广告素材"]
+    I --> J["平台连载 + 付费/订阅/广告收益"]</pre></div>
+  <div class="details"><h3>当前公开信息的边界</h3><ul><li>Creator Portal 确实存在，但公开页无法证明个人可以注册。</li><li>更适合有成熟项目或能通过分发方转介的团队。</li><li>不要把普通 ReelShort 观看入口当成创作者入驻入口。</li></ul></div>
+
+  <h2>6. ShortMax：暂无公开投稿后台</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["打开 shorttv.live 官网/应用"] --> B["主要功能：观看短剧"]
+    B --> C["未找到公开创作者注册、投稿标准或版权邮箱"]
+    C --> D{"是否已有商务联系人"}
+    D -->|"有"| E["先确认是否接受 AI 短剧和材料格式"]
+    D -->|"没有"| F["通过 5W1H 或其他分发方转介"]
+    E --> G["提交项目包并等待评估"]
+    F --> G
+    G --> H["若通过：谈授权、交付、地区和分成"]</pre></div>
+  <div class="details"><h3>建议</h3><ul><li>不建议个人直接投入大量时间寻找不存在的公开投稿入口。</li><li>优先通过 5W1H 或已有版权代理方接触。</li></ul></div>
+
+  <h2>7. YouTube：个人/机构直接自发布</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["创建 YouTube 频道"] --> B["上传完整剧集、Shorts、预告、幕后"]
+    B --> C["AI 标识：写实或重大生成/修改内容选择 AI use"]
+    C --> D["持续运营：标题、封面、字幕、播放列表、社区"]
+    D --> E{"达到变现门槛"}
+    E -->|"未达到"| F["继续积累播放、订阅和完播数据"]
+    F --> D
+    E -->|"达到"| G["申请 YPP：广告、Shorts 分成、会员等"]
+    G --> H["品牌合作/外部付费渠道/版权谈判"]</pre></div>
+  <div class="details"><h3>关键条件</h3><ul><li>个人可以直接发布，不需要机构。</li><li>广告分成通常需要 1,000 名订阅，并满足 4,000 小时长视频观看或 90 天 1,000 万 Shorts 播放。</li><li>重复、批量化、低原创度 AI 内容可能影响变现审核。</li></ul></div>
+
+  <h2>8. TikTok：短剧切片/连续剧情自发布</h2>
+  <div class="flow"><pre class="mermaid">flowchart TD
+    A["个人或机构创建账号"] --> B["发布剧情钩子、连续切片、角色内容、预告"]
+    B --> C["对写实 AI 图像/声音/视频进行 AI 标注"]
+    C --> D["测试题材、标题、前 3 秒、完播率和转发"]
+    D --> E["导流到完整剧集、YouTube 或付费渠道"]
+    E --> F["按地区申请 Creator Rewards/品牌/直播变现"]</pre></div>
+  <div class="details"><h3>关键条件</h3><ul><li>个人可以直接发布，不需要机构。</li><li>Creator Rewards 等项目受国家/地区、账号状态和粉丝/播放量条件限制。</li><li>TikTok 更适合测试剧情钩子和获取流量，不等于完整短剧版权发行。</li></ul></div>
+
+  <h2>最终推荐路径</h2>
+  <div class="flow"><pre class="mermaid">flowchart LR
+    A["完成一部样片"] --> B["YouTube/TikTok 测试"]
+    B --> C["整理播放、完播、评论和受众地区数据"]
+    C --> D["提交 5W1H"]
+    D --> E["同时联系 DramaBox + NetShort"]
+    E --> F["有平台意向后准备 GoodShort/ReelShort"]
+    F --> G["合同审核：版权、地区、独家期、分成、结算"]</pre></div>
+
+  <p class="meta">参考入口：<a href="https://5w1hstudios.com/global-distribution/">5W1H</a>、<a href="https://www.dramabox.com/business">DramaBox</a>、<a href="https://netshort.com/faq">NetShort</a>、<a href="https://www.goodshort.com/business">GoodShort</a>、<a href="https://partner.reelshort.com/">ReelShort Creator Portal</a>、<a href="https://www.shorttv.live/">ShortMax</a>。</p>
+</main>
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, securityLevel: "strict", theme: "neutral", flowchart: { useMaxWidth: false, htmlLabels: true, curve: "basis" } });
+</script>
+</body>
+</html>
